@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criação de Galinhas em SAFs vs. Industrial (ABNT)</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Fonte Inter */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff; /* Fundo branco */
+            color: #000000; /* Texto preto */
+        }
+    </style>
+</head>
+<body class="py-10">
+
+    <div class="container mx-auto max-w-4xl p-4">
+        
+        <!-- Cabeçalho -->
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900">Criação de Galinhas em Sistemas Agroflorestais (SAFs)</h1>
+            <p class="text-xl md:text-2xl text-gray-700">Comparativo de Sistemas Avícolas: SAF vs. Industrial</p>
+        </header>
+
+        <!-- Figura 1. Estrutura Filosófica -->
+        <section class="mb-12 p-6 bg-white rounded-lg shadow-lg border border-gray-300">
+            <h2 class="text-2xl font-bold text-center mb-6 text-gray-900">Figura 1. Estrutura Filosófica</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Card SAF -->
+                <div class="border-l-4 border-gray-400 p-6 rounded-lg">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">🌳 Sistema Agroflorestal (SAF)</h3>
+                    <p class="text-gray-700">Ecossistema integrado, foco na natureza e resiliência.</p>
+                    <div class="text-5xl text-center mt-4 text-gray-600">Natureza</div>
+                </div>
+                
+                <!-- Card Industrial -->
+                <div class="border-l-4 border-gray-800 p-6 rounded-lg">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">🏭 Sistema Industrial</h3>
+                    <p class="text-gray-700">Linha de produção, foco em eficiência e escala.</p>
+                    <div class="text-5xl text-center mt-4 text-gray-900">Fábrica</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Figura 2. Dinâmica Operacional -->
+        <section class="mb-12 p-6 bg-white rounded-lg shadow-lg border border-gray-300">
+            <h2 class="text-2xl font-bold text-center mb-6 text-gray-900">Figura 2. Dinâmica Operacional</h2>
+            <p class="text-center text-gray-600 mb-8">Dados comparativos de densidade, ciclo produtivo e eficiência alimentar.</p>
+            
+            <!-- Grid de Gráficos e Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Gráfico Idade de Abate -->
+                <div class="w-full p-4 border rounded-lg shadow-sm">
+                    <canvas id="abateChart"></canvas>
+                </div>
+
+                <!-- Gráfico Conversão Alimentar -->
+                <div class="w-full p-4 border rounded-lg shadow-sm">
+                    <canvas id="conversaoChart"></canvas>
+                    <p class="text-center text-sm text-gray-600 mt-2">Conversão Alimentar (Menor é mais eficiente)</p>
+                </div>
+
+                <!-- Card Espaço -->
+                <div class="border-l-4 border-gray-500 p-6 rounded-lg">
+                    <h4 class="text-lg font-bold text-gray-900 mb-3">Espaço</h4>
+                    <div class="space-y-2">
+                        <p class="text-lg"><strong class="text-gray-600">SAF:</strong> Até 0,5 m²/ave (externo)</p>
+                        <p class="text-lg"><strong class="text-gray-900">Industrial:</strong> Até 35 kg/m²</p>
+                    </div>
+                </div>
+
+                <!-- Card Alimentação -->
+                <div class="border-l-4 border-gray-500 p-6 rounded-lg">
+                    <h4 class="text-lg font-bold text-gray-900 mb-3">Alimentação</h4>
+                    <div class="space-y-2">
+                        <p class="text-lg"><strong class="text-gray-600">SAF:</strong> Ração + forrageio</p>
+                        <p class="text-lg"><strong class="text-gray-900">Industrial:</strong> Ração otimizada</p>
+                    </div>
+                </div>
+
+            </div>
+            <!-- Fim do Grid -->
+        </section>
+
+        <!-- Figura 3. Ciclo Produtivo -->
+        <section class="mb-12 p-6 bg-white rounded-lg shadow-lg border border-gray-300">
+            <h2 class="text-2xl font-bold text-center mb-6 text-gray-900">Figura 3. Ciclo Produtivo</h2>
+            <div class="w-full max-w-lg mx-auto">
+                <canvas id="cicloProdutivoChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Figura 4. Bem-estar Animal -->
+        <section class="mb-12 p-6 bg-white rounded-lg shadow-lg border border-gray-300">
+            <h2 class="text-2xl font-bold text-center mb-6 text-gray-900">Figura 4. Bem-estar Animal</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Imagem SAF -->
+                <div class="text-center">
+                    <img src="https://i.postimg.cc/5yBmWYjk/IMG-20251101-WA0053.jpg" alt="[Imagem de galinhas forrageando em sistema agroflorestal]" class="w-full h-64 object-cover rounded-lg mb-4 shadow-md"
+                    onerror="this.src='https://placehold.co/600x400/cccccc/ffffff?text=Galinhas+no+Campo'; this.onerror=null;">
+                    <h3 class="text-xl font-semibold text-gray-900">SAF</h3>
+                    <p class="text-gray-700">Comportamento natural. Desafio: estressores agudos (clima, predadores).</p>
+                </div>
+                
+                <!-- Imagem Industrial -->
+                <div class="text-center">
+                    <img src="https://i.postimg.cc/xdPJQvPc/maxresdefault.jpg" alt="[Imagem de galpão industrial de alta densidade]" class="w-full h-64 object-cover rounded-lg mb-4 shadow-md"
+                    onerror="this.src='https://placehold.co/600x400/333333/ffffff?text=Galpao+Industrial'; this.onerror=null;">
+                    <h3 class="text-xl font-semibold text-gray-900">Industrial</h3>
+                    <p class="text-gray-700">Controle ambiental. Risco: estresse crônico (ruído, densidade, amônia).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Figura 5. Impacto Ambiental -->
+        <section class="mb-12 p-6 bg-white rounded-lg shadow-lg border border-gray-300">
+            <h2 class="text-2xl font-bold text-center mb-6 text-gray-900">Figura 5. Impacto Ambiental</h2>
+            <p class="text-center text-gray-600 mb-8">Comparativo visual dos impactos ecológicos de cada sistema.</p>
+            
+            <div class="space-y-8">
+                
+                <!-- Gráfico Biodiversidade -->
+                <div>
+                    <canvas id="biodiversidadeChart"></canvas>
+                </div>
+                
+                <!-- Gráfico Resíduos -->
+                <div>
+                    <canvas id="residuosChart"></canvas>
+                    <p class="text-center text-sm text-gray-600 mt-2">Resíduos industriais concentrados geram emissões de $NH_3$ (amônia), $CH_4$ (metano) e $N_2O$ (óxido nitroso).</p>
+                </div>
+                
+                <!-- Gráfico Energia -->
+                <div>
+                    <canvas id="energiaChart"></canvas>
+                </div>
+                
+                <!-- Gráfico Terra -->
+                <div>
+                    <canvas id="terraChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Figura 6. Produto Final -->
+        <section class="mb-12 p-6 bg-white rounded-lg shadow-lg border border-gray-300">
+            <h2 class="text-2xl font-bold text-center mb-6 text-gray-900">Figura 6. Produto Final</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Imagem Produto SAF -->
+                <div class="text-center">
+                    <img src="https://i.postimg.cc/mZ3HyG9Y/IMG-20251101-WA0030.jpg" alt="[Imagem de frango e ovos caipira, com aparência rústica]" class="w-full h-64 object-cover rounded-lg mb-4 shadow-md"
+                    onerror="this.src='https://placehold.co/600x400/f59e0b/ffffff?text=Ovos+e+Frango+Caipira'; this.onerror=null;">
+                    <h3 class="text-xl font-semibold text-gray-900">SAF</h3>
+                    <p class="text-gray-700">Gema com cor mais intensa, variação natural, valor agregado.</p>
+                </div>
+                
+                <!-- Imagem Produto Industrial -->
+                <div class="text-center">
+                    <img src="https://i.postimg.cc/7hc8TRqs/planalto-ovos-caixa-de-ovos-brancos-extra-planalto-360-ovos-a-granel-livres-de-gaiolas-1706743684.jpg" alt="[Imagem de frango e ovos de supermercado, padronizados]" class="w-full h-64 object-cover rounded-lg mb-4 shadow-md"
+                    onerror="this.src='https://placehold.co/600x400/60a5fa/ffffff?text=Ovos+e+Frango+Industriais'; this.onerror=null;">
+                    <h3 class="text-xl font-semibold text-gray-900">Industrial</h3>
+                    <p class="text-gray-700">Cor e tamanho padronizados, estabilidade, baixo preço.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Resultados -->
+        <section class="mb-12 p-6 bg-white rounded-lg shadow-lg border border-gray-900">
+            <h2 class="text-2xl font-bold text-center mb-4 text-gray-900">✅ RESULTADOS</h2>
+            <p class="text-center text-lg leading-relaxed text-gray-800">Os resultados demonstram que cada sistema atende necessidades diferentes:</p>
+            <div class="flex flex-col md:flex-row justify-around mt-6 text-center">
+                <div class="mb-4 md:mb-0">
+                    <strong class="block text-xl text-gray-600">SAF</strong>
+                    <span class="text-gray-800">Sustentabilidade, bem-estar, produto premium.</span>
+                </div>
+                <div>
+                    <strong class="block text-xl text-gray-900">Industrial</strong>
+                    <span class="text-gray-800">Volume, padronização, baixo custo.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Figura 7. Síntese Estratégica -->
+        <section class="mb-12 p-6 bg-white rounded-lg shadow-lg border border-gray-300">
+            <h2 class="text-2xl font-bold text-center mb-6 text-gray-900">Figura 7. Síntese Estratégica</h2>
+            
+            <!-- Tabela Vantagens/Desafios -->
+            <div class="overflow-x-auto mb-8">
+                <table class="min-w-full divide-y divide-gray-200 rounded-lg overflow-hidden border border-gray-200">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-600 uppercase tracking-wider">Modelo</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-600 uppercase tracking-wider">Vantagens</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-600 uppercase tracking-wider">Desafios</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-600">SAF</td>
+                            <td class="px-6 py-4 text-gray-700">Resiliência, qualidade, biodiversidade</td>
+                            <td class="px-6 py-4 text-gray-700">Escala, custo, manejo mais complexo</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">Industrial</td>
+                            <td class="px-6 py-4 text-gray-700">Eficiência, segurança alimentar global</td>
+                            <td class="px-6 py-4 text-gray-700">Impacto ambiental e bem-estar</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Gráfico Radar -->
+            <h3 class="text-xl font-semibold text-center text-gray-900 mb-4">Resumo de Atributos</h3>
+            <div class="w-full max-w-md mx-auto p-4">
+                <canvas id="sinteseChart"></canvas>
+            </div>
+        </section>
+
+        <!-- --- INÍCIO DAS NOVAS SEÇÕES (BASEADAS NO ESTUDO) --- -->
+        <hr class="border-t-2 border-gray-300 my-12">
+        <h2 class="text-3xl font-bold text-center text-gray-900 mb-10">Análise Detalhada (Baseada no Estudo)</h2>
+        
+        <!-- Figura 8. Comportamentos Naturais -->
+        <section class="mb-12 p-6 bg-white rounded-lg shadow-lg border border-gray-300">
+            <h2 class="text-2xl font-bold text-center mb-6 text-gray-900">Figura 8. Expressão de Comportamentos Naturais</h2>
+            <p class="text-center text-gray-600 mb-8">Baseado no estudo, o ambiente do SAF permite um repertório comportamental completo, prevenindo estresse crônico.</p>
+            <div class="flex justify-center">
+                <table class="w-full max-w-2xl divide-y divide-gray-200 border border-gray-200">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-600 uppercase tracking-wider">Comportamento Natural</th>
+                            <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-600 uppercase tracking-wider">SAF</th>
+                            <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-900 uppercase tracking-wider">Industrial</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200 text-center">
+                        <tr class_behavior="text-lg">
+                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900 text-left">Forragear / Explorar</td>
+                            <td class="px-6 py-4 text-gray-600"><i class="fas fa-check-circle fa-lg"></i></td>
+                            <td class="px-6 py-4 text-gray-900"><i class="fas fa-times-circle fa-lg"></i></td>
+                        </tr>
+                        <tr class_behavior="text-lg">
+                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900 text-left">Ciscar</td>
+                            <td class="px-6 py-4 text-gray-600"><i class="fas fa-check-circle fa-lg"></i></td>
+                            <td class="px-6 py-4 text-gray-900"><i class="fas fa-times-circle fa-lg"></i></td>
+                        </tr>
+                        <tr class_behavior="text-lg">
+                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900 text-left">Tomar Banho de Poeira</td>
+                            <td class="px-6 py-4 text-gray-600"><i class="fas fa-check-circle fa-lg"></i></td>
+                            <td class="px-6 py-4 text-gray-900"><i class="fas fa-times-circle fa-lg"></i></td>
+                        </tr>
+                        <tr class_behavior="text-lg">
+                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900 text-left">Empoleirar-se</td>
+                            <td class="px-6 py-4 text-gray-600"><i class="fas fa-check-circle fa-lg"></i></td>
+                            <td class="px-6 py-4 text-gray-400"><i class="fas fa-minus-circle fa-lg"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Figura 9. Paradigma de Saúde -->
+        <section class="mb-12 p-6 bg-white rounded-lg shadow-lg border border-gray-300">
+            <h2 class="text-2xl font-bold text-center mb-6 text-gray-900">Figura 9. Paradigma de Saúde</h2>
+            <p class="text-center text-gray-600 mb-8">O estudo destaca duas abordagens distintas para a gestão sanitária.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Card SAF -->
+                <div class="border-l-4 border-gray-400 p-6 rounded-lg">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">🛡️ Saúde por Resiliência (SAF)</h3>
+                    <p class="text-gray-700">Aceita exposição a patógenos, apostando em genética robusta, baixa densidade e baixo estresse para fortalecer o sistema imunológico.</p>
+                </div>
+                
+                <!-- Card Industrial -->
+                <div class="border-l-4 border-gray-800 p-6 rounded-lg">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">💉 Saúde por Controle (Industrial)</h3>
+                    <p class="text-gray-700">Busca um ambiente estéril. Depende de biosseguridade, vacinação e controle para prevenir a introdução de doenças. Foco na prevenção.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Figura 10. Perfil Nutricional (Ovos) -->
+        <section class="mb-12 p-6 bg-white rounded-lg shadow-lg border border-gray-300">
+            <h2 class="text-2xl font-bold text-center mb-6 text-gray-900">Figura 10. Perfil Nutricional (Ovos)</h2>
+            <p class="text-center text-gray-600 mb-8">O estudo aponta que a dieta de forrageio do SAF pode enriquecer os ovos, como no caso do betacaroteno (Vitamina A).</p>
+            <div class="w-full max-w-lg mx-auto">
+                <canvas id="nutriChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Figura 11. Ciclo de Nutrientes -->
+        <section class="mb-12 p-6 bg-white rounded-lg shadow-lg border border-gray-300">
+            <h2 class="text-2xl font-bold text-center mb-6 text-gray-900">Figura 11. Ciclo de Nutrientes (Gestão de Resíduos)</h2>
+            <p class="text-center text-gray-600 mb-8">O estudo diferencia a gestão de resíduos como um recurso (SAF) versus um poluente (Industrial).</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Card SAF -->
+                <div class="border-l-4 border-gray-400 p-6 rounded-lg text-center">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">♻️ Resíduo como Recurso (SAF)</h3>
+                    <p class="text-gray-700 mb-4">O esterco é depositado em baixa densidade e assimilado pelo solo, fechando o ciclo de nutrientes na fazenda.</p>
+                    <div class="text-4xl text-gray-600">
+                        <i class="fas fa-leaf"></i> &rarr; <i class="fas fa-drumstick-bite"></i> &rarr; <i class="fas fa-poop"></i> &rarr; <i class="fas fa-seedling"></i> &rarr; <i class="fas fa-leaf"></i>
+                    </div>
+                    <p class="font-semibold mt-2">Ciclo Fechado</p>
+                </div>
+                
+                <!-- Card Industrial -->
+                <div class="border-l-4 border-gray-800 p-6 rounded-lg text-center">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">⚠️ Resíduo como Poluente (Industrial)</h3>
+                    <p class="text-gray-700 mb-4">O esterco é massivamente concentrado, exigindo coleta, tratamento e remoção para evitar poluição.</p>
+                    <div class="text-4xl text-gray-900">
+                        <i class="fas fa-tractor"></i> &rarr; <i class="fas fa-drumstick-bite"></i> &rarr; <i class="fas fa-dumpster"></i> &rarr; <i class="fas fa-truck"></i>
+                    </div>
+                     <p class="font-semibold mt-2">Ciclo Linear / Aberto</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Figura 12. "Pegada de Terra Fantasma" -->
+        <section class="mb-12 p-6 bg-white rounded-lg shadow-lg border border-gray-300">
+            <h2 class="text-2xl font-bold text-center mb-6 text-gray-900">Figura 12. "Pegada de Terra Fantasma" vs. Uso Multifuncional</h2>
+            <p class="text-center text-gray-600 mb-8">O estudo destaca a eficiência do SAF no uso multifuncional da terra, em contraste com a "pegada fantasma" da ração industrial.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                
+                <!-- Card SAF -->
+                <div class="border-l-4 border-gray-400 p-6 rounded-lg text-center h-full">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Uso Multifuncional (SAF)</h3>
+                    <p class="text-gray-700 mb-4">A mesma área maior produz múltiplos produtos simultaneamente.</p>
+                    <div class="flex justify-around items-center text-gray-600 text-3xl mt-6">
+                        <div class="text-center">
+                            <i class="fas fa-drumstick-bite"></i>
+                            <span class="block text-sm">Aves</span>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-apple-alt"></i>
+                            <span class="block text-sm">Frutas</span>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-tree"></i>
+                            <span class="block text-sm">Madeira</span>
+                        </div>
+                    </div>
+                    <p class="font-semibold mt-4">Múltiplos produtos, 1 área</p>
+                </div>
+                
+                <!-- Card Industrial -->
+                <div class="border-l-4 border-gray-800 p-6 rounded-lg text-center h-full">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Pegada Fantasma (Industrial)</h3>
+                    <p class="text-gray-700 mb-4">Uma pequena área de galpão depende de uma "pegada fantasma" massiva de monoculturas para ração.</p>
+                    <div class="flex justify-center items-center text-gray-900 text-3xl mt-6">
+                        <div class="text-center">
+                            <i class="fas fa-warehouse"></i>
+                            <span class="block text-sm">Galpão</span>
+                        </div>
+                        <div class="text-5xl mx-2 text-gray-400">&rarr;</div>
+                        <div class="text-center text-6xl text-gray-500 opacity-50">
+                            <i class="fas fa-tractor"></i>
+                            <span class="block text-sm">Terra p/ Ração</span>
+                        </div>
+                    </div>
+                    <p class="font-semibold mt-4">1 produto, Múltiplas áreas</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Figura 13. O Valor do Produto -->
+        <section class="mb-12 p-6 bg-white rounded-lg shadow-lg border border-gray-300">
+            <h2 class="text-2xl font-bold text-center mb-6 text-gray-900">Figura 13. O Valor do Produto: Commodity vs. "Bem de Crença"</h2>
+            <p class="text-center text-gray-600 mb-8">Conforme o estudo, os produtos atendem a propostas de valor diferentes para o consumidor.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Card SAF -->
+                <div class="border-l-4 border-gray-400 p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Produto SAF: "Bem de Crença"</h3>
+                    <p class="text-gray-700 mb-4">O valor reside em atributos invisíveis (a "narrativa") que justificam um preço premium.</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-gray-600 mr-2"></i> Valor Agregado</li>
+                        <li class="flex items-center"><i class="fas fa-heart text-gray-600 mr-2"></i> Bem-Estar Animal</li>
+                        <li class="flex items-center"><i class="fas fa-seedling text-gray-600 mr-2"></i> Sustentabilidade</li>
+                        <li class="flex items-center"><i class="fas fa-leaf text-gray-600 mr-2"></i> Sabor / Qualidade</li>
+                        <li class="flex items-center"><i class="fas fa-certificate text-gray-600 mr-2"></i> Selos e Certificações</li>
+                        <li class="flex items-center text-gray-700 mt-2"><i class="fas fa-exclamation-triangle text-gray-500 mr-2"></i> Desafio: Risco na casca (exige manejo).</li>
+                    </ul>
+                </div>
+                
+                <!-- Card Industrial -->
+                <div class="border-l-4 border-gray-800 p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Produto Industrial: "Commodity"</h3>
+                    <p class="text-gray-700 mb-4">O valor reside em atributos funcionais, padronizados e verificáveis.</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-gray-900 mr-2"></i> Baixo Preço</li>
+                        <li class="flex items-center"><i class="fas fa-ruler-combined text-gray-900 mr-2"></i> Padronização</li>
+                        <li class="flex items-center"><i class="fas fa-shield-alt text-gray-900 mr-2"></i> Segurança Alimentar</li>
+                        <li class="flex items-center"><i class="fas fa-calendar-alt text-gray-900 mr-2"></i> Consistência</li>
+                        <li class="flex items-center"><i class="fas fa-globe text-gray-900 mr-2"></i> Acessibilidade Global</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Figura 14. Análise Econômica -->
+        <section class="mb-12 p-6 bg-white rounded-lg shadow-lg border border-gray-300">
+            <h2 class="text-2xl font-bold text-center mb-6 text-gray-900">Figura 14. Análise Econômica (Trade-off)</h2>
+            <p class="text-center text-gray-600 mb-8">Comparativo dos fatores econômicos e de resiliência de cada sistema.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Custo de Produção -->
+                <div class="border-l-4 border-gray-500 p-6 rounded-lg">
+                    <h4 class="text-lg font-bold text-gray-900 mb-3">Custo de Produção</h4>
+                    <div class="space-y-2">
+                        <p class="text-lg"><strong class="text-gray-600">SAF:</strong> Alto (ciclo longo, manejo)</p>
+                        <p class="text-lg"><strong class="text-gray-900">Industrial:</strong> Baixo (otimizado, escala)</p>
+                    </div>
+                </div>
+
+                <!-- Dependência de Insumos -->
+                <div class="border-l-4 border-gray-500 p-6 rounded-lg">
+                    <h4 class="text-lg font-bold text-gray-900 mb-3">Dependência de Insumos</h4>
+                    <div class="space-y-2">
+                        <p class="text-lg"><strong class="text-gray-600">SAF:</strong> Baixa (reciclagem interna)</p>
+                        <p class="text-lg"><strong class="text-gray-900">Industrial:</strong> Alta (ração, energia)</p>
+                    </div>
+                </div>
+
+                <!-- Resiliência Econômica -->
+                <div class="border-l-4 border-gray-500 p-6 rounded-lg">
+                    <h4 class="text-lg font-bold text-gray-900 mb-3">Resiliência Econômica</h4>
+                    <div class="space-y-2">
+                        <p class="text-lg"><strong class="text-gray-600">SAF:</strong> Alta (diversos produtos)</p>
+                        <p class="text-lg"><strong class="text-gray-900">Industrial:</strong> Baixa (vulnerável a commodities)</p>
+                    </div>
+                </div>
+
+                <!-- Preço ao Consumidor -->
+                <div class="border-l-4 border-gray-500 p-6 rounded-lg">
+                    <h4 class="text-lg font-bold text-gray-900 mb-3">Preço ao Consumidor</h4>
+                    <div class="space-y-2">
+                        <p class="text-lg"><strong class="text-gray-600">SAF:</strong> Premium (Valor Agregado)</p>
+                        <p class="text-lg"><strong class="text-gray-900">Industrial:</strong> Baixo (Commodity)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusão Final -->
+        <section class="mb-12 p-8 bg-white rounded-lg shadow-lg border border-gray-900">
+            <h2 class="text-2xl font-bold text-center mb-6 text-gray-900">Conclusão: Sistemas Complementares para um Futuro Alimentar Diverso</h2>
+            <p class="text-center text-lg leading-relaxed max-w-3xl mx-auto text-gray-800">
+                O modelo Industrial é um pilar da Segurança Alimentar Global, garantindo proteína acessível em grande escala. O modelo Agroflorestal (SAF), por sua vez, responde à demanda por Sustentabilidade, regeneração ambiental e alimentos com maior valor agregado e ético. 
+                <br><br>
+                Ambos são complementares e essenciais para um mosaico de produção que equilibra eficiência, custo, impacto ambiental e bem-estar.
+            </p>
+        </section>
+
+    </div>
+
+    <!-- Script de Inicialização dos Gráficos -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Cores ABNT
+            const corSaf = 'rgba(180, 180, 180, 0.7)'; // Cinza Claro
+            const corIndustrial = 'rgba(30, 30, 30, 0.7)'; // Cinza Escuro
+            const bordaSaf = 'rgba(180, 180, 180, 1)';
+            const bordaIndustrial = 'rgba(30, 30, 30, 1)';
+            const corTexto = '#000000'; // Preto
+
+            Chart.defaults.color = corTexto; // Define a cor padrão do texto para preto
+            Chart.defaults.borderColor = 'rgba(200, 200, 200, 0.1)'; // Linhas de grade mais claras
+
+            // --- Gráficos Figura 2: Dinâmica Operacional ---
+            const ctxAbate = document.getElementById('abateChart');
+            if (ctxAbate) {
+                new Chart(ctxAbate, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Industrial', 'SAF'],
+                        datasets: [{
+                            label: 'Dias para o Abate (Máximo)',
+                            data: [45, 90],
+                            backgroundColor: [corIndustrial, corSaf],
+                            borderColor: [bordaIndustrial, bordaSaf],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            title: { display: true, text: 'Idade de Abate (dias)', font: { size: 16 }, color: corTexto }
+                        },
+                        scales: { 
+                            y: { beginAtZero: true, ticks: { color: corTexto } },
+                            x: { ticks: { color: corTexto } }
+                        }
+                    }
+                });
+            }
+
+            const ctxConversao = document.getElementById('conversaoChart');
+            if (ctxConversao) {
+                new Chart(ctxConversao, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Industrial', 'SAF'],
+                        datasets: [{
+                            label: 'Conversão Alimentar',
+                            data: [2.83, 3.07],
+                            backgroundColor: [corIndustrial, corSaf],
+                            borderColor: [bordaIndustrial, bordaSaf],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            title: { display: true, text: 'Conversão Alimentar', font: { size: 16 }, color: corTexto }
+                        },
+                        scales: { 
+                            y: { beginAtZero: false, min: 2.5, ticks: { color: corTexto } }, // Começa perto dos valores
+                            x: { ticks: { color: corTexto } }
+                        }
+                    }
+                });
+            }
+
+
+            // --- Gráfico Figura 3: Ciclo Produtivo ---
+            const ctxCiclo = document.getElementById('cicloProdutivoChart');
+            if (ctxCiclo) {
+                new Chart(ctxCiclo, {
+                    type: 'bar', // Gráfico de barras
+                    data: {
+                        labels: ['Industrial', 'SAF'],
+                        datasets: [{
+                            label: 'Ciclo Produtivo (Máx. dias)', // Legenda corrigida
+                            data: [45, 90], // Dados de 35-45 e 70-90
+                            backgroundColor: [corIndustrial, corSaf],
+                            borderColor: [bordaIndustrial, bordaSaf],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y', // Torna o gráfico horizontal
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                display: false // Esconde a legenda
+                            },
+                            title: {
+                                display: true,
+                                text: 'Comparativo de Ciclo Produtivo (em dias)',
+                                font: {
+                                    size: 16
+                                },
+                                color: corTexto
+                            }
+                        },
+                        scales: {
+                            x: { beginAtZero: true, ticks: { color: corTexto } },
+                            y: { ticks: { color: corTexto } }
+                        }
+                    }
+                });
+            }
+
+            // --- Gráficos Figura 5: Impacto Ambiental ---
+            const createBarChart = (ctxId, title, dataSAF, dataIndustrial, labels) => {
+                const ctx = document.getElementById(ctxId);
+                if (ctx) {
+                    new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: ['SAF', 'Industrial'],
+                            datasets: [
+                                {
+                                    label: 'Nível',
+                                    data: [dataSAF, dataIndustrial],
+                                    backgroundColor: [corSaf, corIndustrial],
+                                    borderColor: [bordaSaf, bordaIndustrial],
+                                    borderWidth: 1
+                                }
+                            ]
+                        },
+                        options: {
+                            indexAxis: 'y', // Barras horizontais
+                            responsive: true,
+                            plugins: {
+                                legend: { display: false },
+                                title: {
+                                    display: true,
+                                    text: title,
+                                    font: { size: 16 },
+                                    color: corTexto
+                                }
+                            },
+                            scales: {
+                                x: {
+                                    beginAtZero: true,
+                                    max: 100, // Escala de 0 a 100 
+                                    ticks: {
+                                        callback: function(value) {
+                                            if (value === 0) return labels[0]; // ex: Baixo
+                                            if (value === 100) return labels[1]; // ex: Alto
+                                            return ''; 
+                                        },
+                                        color: corTexto
+                                    }
+                                },
+                                y: {
+                                    grid: { display: false },
+                                    ticks: { color: corTexto }
+                                }
+                            }
+                        }
+                    });
+                }
+            };
+
+            // Dados para os novos gráficos da Figura 5
+            createBarChart('biodiversidadeChart', 'Biodiversidade', 90, 10, ['Baixa', 'Alta']); // SAF Alta, Industrial Baixa
+            createBarChart('residuosChart', 'Manejo de Resíduos', 90, 10, ['Concentrado', 'Reciclado']); // SAF Reciclado, Industrial Concentrado
+            createBarChart('energiaChart', 'Uso de Energia', 20, 90, ['Baixo', 'Alto']); // SAF Baixo, Industrial Alto
+            createBarChart('terraChart', 'Uso da Terra (Local)', 90, 10, ['Monocultura', 'Multifuncional']); // SAF Multifuncional, Industrial Monocultura
+
+            // --- Gráfico Figura 7: Síntese Estratégica ---
+            const ctxSintese = document.getElementById('sinteseChart');
+            if (ctxSintese) {
+                new Chart(ctxSintese, {
+                    type: 'radar', // Gráfico tipo radar
+                    data: {
+                        labels: ['Qualidade', 'Sustentabilidade', 'Eficiência (Escala)'],
+                        datasets: [
+                            {
+                                label: 'SAF',
+                                data: [90, 95, 30], // Dados de 90%, 95%, 30%
+                                fill: true,
+                                backgroundColor: 'rgba(180, 180, 180, 0.2)', // Cinza Claro
+                                borderColor: 'rgba(180, 180, 180, 1)',
+                                pointBackgroundColor: 'rgba(180, 180, 180, 1)',
+                                pointBorderColor: '#fff',
+                                pointHoverBackgroundColor: '#fff',
+                                pointHoverBorderColor: 'rgba(180, 180, 180, 1)'
+                            },
+                            {
+                                label: 'Industrial',
+                                data: [60, 20, 95], // Dados de 60%, 20%, 95%
+                                fill: true,
+                                backgroundColor: 'rgba(30, 30, 30, 0.2)', // Cinza Escuro
+                                borderColor: 'rgba(30, 30, 30, 1)',
+                                pointBackgroundColor: 'rgba(30, 30, 30, 1)',
+                                pointBorderColor: '#fff',
+                                pointHoverBackgroundColor: '#fff',
+                                pointHoverBorderColor: 'rgba(30, 30, 30, 1)'
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: 'Resumo de Atributos',
+                                font: {
+                                    size: 16
+                                },
+                                color: corTexto
+                            },
+                            legend: {
+                                position: 'top',
+                                labels: {
+                                    color: corTexto
+                                }
+                            }
+                        },
+                        scales: {
+                            r: {
+                                beginAtZero: true,
+                                max: 100, // Escala de 0 a 100
+                                pointLabels: {
+                                    font: {
+                                        size: 14
+                                    },
+                                    color: corTexto
+                                },
+                                ticks: {
+                                    color: corTexto,
+                                    backdropColor: 'rgba(255, 255, 255, 0.75)' // Fundo para os números da escala
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // --- GRÁFICO FIGURA 10: Nutrição ---
+            const ctxNutri = document.getElementById('nutriChart');
+            if (ctxNutri) {
+                new Chart(ctxNutri, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Ovos Industriais', 'Ovos SAF/Caipira'],
+                        datasets: [{
+                            label: 'Nível de Betacaroteno (Relativo)',
+                            data: [1, 5], // Industrial como base 1, SAF 5x mais
+                            backgroundColor: [corIndustrial, corSaf],
+                            borderColor: [bordaIndustrial, bordaSaf],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            title: { display: true, text: 'Nível de Betacaroteno (Relativo)', font: { size: 16 }, color: corTexto }
+                        },
+                        scales: { 
+                            y: { 
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + 'x'
+                                    },
+                                    color: corTexto
+                                }
+                            },
+                            x: { ticks: { color: corTexto } }
+                        }
+                    }
+                });
+            }
+
+        });
+    </script>
+
+</body>
+</html>
+
